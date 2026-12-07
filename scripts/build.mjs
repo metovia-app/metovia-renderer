@@ -3,7 +3,8 @@ import { generateDtsBundle } from 'dts-bundle-generator';
 import { copyFile, mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
-import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 
 const kind = process.argv[2];
 const browserEntries = {
@@ -132,6 +133,32 @@ await copyFile(new URL('README.md', workspace), output('README.md'));
 
 const assets = {};
 const license = await readFile(new URL('LICENSE', workspace), 'utf8');
+const require = createRequire(import.meta.url);
+const reactDom = require.resolve('react-dom/package.json');
+const sharedRequire = createRequire(
+  new URL('packages/shared/package.json', workspace),
+);
+const bundledPackages = [
+  require.resolve('react/package.json'),
+  reactDom,
+  createRequire(reactDom).resolve('scheduler/package.json'),
+  sharedRequire.resolve('zod/package.json'),
+];
+const notices = (
+  await Promise.all(
+    bundledPackages.map(async (file) => {
+      const { name, version } = JSON.parse(await readFile(file, 'utf8'));
+      const text = await readFile(
+        new URL('LICENSE', pathToFileURL(file)),
+        'utf8',
+      );
+      return (
+        name + ' ' + version + '\n' + text.replaceAll('\r\n', '\n').trimEnd()
+      );
+    }),
+  )
+).join('\n\n');
+await writeFile(output('THIRD_PARTY_NOTICES.txt'), notices + '\n');
 for (const [entry, name, namespace] of entries) {
   const asset = name + '.js';
   await build({
@@ -144,7 +171,7 @@ for (const [entry, name, namespace] of entries) {
     platform: 'browser',
     jsx: 'automatic',
     minify: true,
-    banner: { js: '/*!\n' + license.trimEnd() + '\n*/' },
+    banner: { js: '/*!\n' + license.trimEnd() + '\n\n' + notices + '\n*/' },
     define: { 'process.env.NODE_ENV': '"production"' },
   });
   const bytes = await readFile(output(asset));

@@ -102,6 +102,11 @@ try {
       assert.equal(manifest.exports['./' + file], './' + file);
     }
     await readFile(join(base, 'styles.css'));
+    const notices = await readFile(
+      join(base, 'THIRD_PARTY_NOTICES.txt'),
+      'utf8',
+    );
+    assert.match(notices, /^zod /m);
   }
   console.log(
     'Four packed renderers installed outside the workspace: SSR, declarations and asset hashes passed.',
