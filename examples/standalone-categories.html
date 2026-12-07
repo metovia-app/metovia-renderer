@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Metovia Kategorien · bereitgestellte Daten</title>
+  </head>
+  <body>
+    <main>
+      <h1>Magazin</h1>
+      <div id="categories"></div>
+      <div id="category"></div>
+    </main>
+    <!-- SERVER: supply public {publicationId,categories,category,articles,mediaUrls}.
+         Escape every '<' in JSON.stringify(payload) as '\u003c'. No secrets. -->
+    <script id="category-data" type="application/json">
+      {{PUBLIC_CATEGORY_JSON}}
+    </script>
+    <!-- Locally hosted pinned artifacts; no public CDN release is assumed. -->
+    <script src="/assets/article/1.1.0/category-navigation.js" defer></script>
+    <script src="/assets/article/1.1.0/category.js" defer></script>
+    <script src="/categories-init.js" defer></script>
+  </body>
+</html>

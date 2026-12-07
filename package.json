@@ -1,0 +1,43 @@
+{
+  "name": "metovia-renderer",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "packageManager": "pnpm@10.34.6",
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "build": "pnpm -r --if-present build",
+    "test:consumer": "node scripts/test-consumer.mjs",
+    "test:browser": "node scripts/test-article-widgets.mjs && node scripts/test-edition-widgets.mjs && node scripts/test-forms-widgets.mjs && node scripts/test-asat-widgets.mjs",
+    "pack:release": "node scripts/pack.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.64.0",
+    "@testing-library/jest-dom": "7.0.1",
+    "@testing-library/react": "16.3.3",
+    "@types/node": "22.20.5",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "axe-core": "4.14.0",
+    "dts-bundle-generator": "9.5.1",
+    "esbuild": "0.28.2",
+    "eslint": "10.12.0",
+    "jsdom": "30.1.2",
+    "prettier": "3.9.10",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.71.1",
+    "vitest": "5.0.3",
+    "@metovia/renderer-contracts": "workspace:*",
+    "@metovia/article-renderer": "workspace:*",
+    "@metovia/edition-renderer": "workspace:*",
+    "@metovia/forms-renderer": "workspace:*",
+    "@metovia/asat-renderer": "workspace:*"
+  }
+}
