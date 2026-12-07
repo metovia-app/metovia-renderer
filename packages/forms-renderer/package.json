@@ -1,0 +1,22 @@
+{
+  "name": "@metovia/forms-renderer",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.tsx",
+    "./headless": "./src/client.ts",
+    "./styles.css": "./src/styles.css"
+  },
+  "scripts": {
+    "build": "node ../../scripts/build.mjs forms"
+  },
+  "dependencies": {
+    "@metovia/renderer-contracts": "workspace:*",
+    "zod": "4.6.7"
+  },
+  "peerDependencies": {
+    "react": "^19",
+    "react-dom": "^19"
+  }
+}

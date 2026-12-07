@@ -1,0 +1,120 @@
+.metovia-form {
+  /* Build-time palette follows cms-theme.css; host variables stay isolated. */
+  --forms-primary: #45474f;
+  --forms-bg: #ffffff;
+  --forms-text: #303136;
+  --forms-border: #8b8d95;
+  --forms-gap: 1.25rem;
+  --forms-radius: 0.5rem;
+  box-sizing: border-box;
+  color-scheme: light dark;
+  color: var(--forms-text);
+  background: var(--forms-bg);
+  font: 1rem/1.5 var(--forms-font, system-ui, sans-serif);
+  display: grid;
+  gap: var(--forms-gap);
+  padding: clamp(1rem, 4vw, 2rem);
+  max-width: 48rem;
+  width: 100%;
+  margin: auto;
+}
+.metovia-form *,
+.metovia-form *::before,
+.metovia-form *::after {
+  box-sizing: border-box;
+}
+.metovia-form h2 {
+  font-size: 1.6rem;
+  line-height: 1.2;
+  margin: 0 0 0.75rem;
+  overflow-wrap: anywhere;
+}
+.metovia-form p {
+  margin: 0.5rem 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.metovia-form .metovia-form-field {
+  display: grid;
+  gap: 0.375rem;
+  min-width: 0;
+}
+.metovia-form label {
+  font-weight: 600;
+}
+.metovia-form input:not([type='checkbox']),
+.metovia-form textarea,
+.metovia-form select {
+  width: 100%;
+  min-height: 2.75rem;
+  border: 1px solid var(--forms-border);
+  border-radius: var(--forms-radius);
+  padding: 0.65rem;
+  font: inherit;
+  background: var(--forms-bg);
+  color: var(--forms-text);
+}
+.metovia-form textarea {
+  min-height: 7rem;
+  resize: vertical;
+}
+.metovia-form input[type='checkbox'] {
+  width: 1.2rem;
+  height: 1.2rem;
+  accent-color: var(--forms-primary);
+}
+.metovia-form button {
+  min-height: 2.75rem;
+  border: 0;
+  border-radius: var(--forms-radius);
+  background: var(--forms-primary);
+  color: white;
+  font: inherit;
+  font-weight: 600;
+  padding: 0.65rem 1rem;
+  cursor: pointer;
+}
+.metovia-form :disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+.metovia-form :focus-visible {
+  outline: 3px solid var(--forms-primary);
+  outline-offset: 3px;
+}
+.metovia-form [aria-invalid='true'] {
+  border: 2px solid #ba1c36 !important;
+}
+.metovia-form [role='alert'] {
+  color: #ba1c36;
+}
+.metovia-form small,
+.metovia-form footer,
+.metovia-form-privacy {
+  font-size: 0.875rem;
+}
+.metovia-form footer {
+  border-top: 1px solid var(--forms-border);
+  padding-top: 1rem;
+}
+.metovia-form a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+@media (prefers-color-scheme: dark) {
+  .metovia-form {
+    --forms-bg: #202125;
+    --forms-text: #e1e2e5;
+    --forms-border: #6e7079;
+    --forms-primary: #45474f;
+  }
+  .metovia-form [role='alert'] {
+    color: #ff9db1;
+  }
+}
+.dark .metovia-form {
+  --forms-bg: #202125;
+  --forms-text: #e1e2e5;
+  --forms-border: #6e7079;
+  --forms-primary: #45474f;
+}

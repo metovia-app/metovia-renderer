@@ -1,0 +1,70 @@
+﻿name: Stage npm release
+on:
+  workflow_dispatch:
+    inputs:
+      renderer:
+        required: true
+        description: Renderer package
+        type: choice
+        options: [article, edition, forms, asat]
+      version:
+        required: true
+        description: Exact package version
+        type: string
+permissions:
+  contents: read
+concurrency: stage-npm-release
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+      - run: pnpm pack:release
+      - run: pnpm test:consumer
+      - run: pnpm exec playwright install --with-deps chromium firefox webkit
+      - run: pnpm test:browser
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tarballs
+          path: .audit/tarballs/*.tgz
+          if-no-files-found: error
+          retention-days: 1
+
+  stage:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - uses: actions/download-artifact@v4
+        with:
+          name: tarballs
+      - name: Stage reviewed package
+        env:
+          RENDERER: ${{ inputs.renderer }}
+          VERSION: ${{ inputs.version }}
+        run: |
+          case "$RENDERER" in article|edition|forms|asat) ;; *) exit 1 ;; esac
+          [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]
+          npm stage publish "./metovia-$RENDERER-renderer-$VERSION.tgz" --access public

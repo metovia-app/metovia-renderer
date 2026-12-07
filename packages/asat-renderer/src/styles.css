@@ -1,0 +1,100 @@
+.metovia-asat {
+  color-scheme: light dark;
+  --metovia-asat-surface-default: light-dark(#f7f7fa, #1c1b26);
+  --metovia-asat-text-default: light-dark(#252236, #f4f2fa);
+  --metovia-asat-border-default: light-dark(#bbb5cc, #827a98);
+  --metovia-asat-accent-default: light-dark(#5b33b0, #d2bfff);
+  --metovia-asat-success-default: light-dark(#236b46, #9be7b7);
+  --metovia-asat-error-default: light-dark(#96242c, #ffb4ab);
+  box-sizing: border-box;
+  display: grid;
+  gap: var(--metovia-asat-spacing, 0.875rem);
+  color: var(--metovia-asat-text, var(--metovia-asat-text-default));
+  background: var(--metovia-asat-surface, var(--metovia-asat-surface-default));
+  border: 1px solid
+    var(--metovia-asat-border, var(--metovia-asat-border-default));
+  border-radius: var(--metovia-asat-radius, 1rem);
+  padding: var(--metovia-asat-spacing, 1rem);
+  font: var(--metovia-asat-font-size, 1rem) / 1.5
+    var(--metovia-asat-font-family, system-ui, sans-serif);
+  text-align: start;
+  overflow-wrap: anywhere;
+}
+.metovia-asat h2,
+.metovia-asat p {
+  margin: 0;
+}
+.dark .metovia-asat {
+  color-scheme: dark;
+}
+.light .metovia-asat {
+  color-scheme: light;
+}
+.metovia-asat h2 {
+  font: inherit;
+  font-weight: 650;
+}
+.metovia-asat .metovia-asat-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--metovia-asat-spacing, 0.5rem);
+}
+.metovia-asat button,
+.metovia-asat textarea {
+  box-sizing: border-box;
+  border: 1px solid
+    var(--metovia-asat-border, var(--metovia-asat-border-default));
+  border-radius: var(--metovia-asat-radius, 0.5rem);
+  background: var(--metovia-asat-surface, var(--metovia-asat-surface-default));
+  color: inherit;
+  font: inherit;
+  padding: 0.5rem 0.75rem;
+  min-height: 2.75rem;
+}
+.metovia-asat button {
+  cursor: pointer;
+}
+.metovia-asat button:disabled {
+  cursor: default;
+}
+.metovia-asat button:enabled:hover,
+.metovia-asat button[aria-pressed='true'] {
+  border-color: var(
+    --metovia-asat-selected,
+    var(--metovia-asat-accent, var(--metovia-asat-accent-default))
+  );
+  box-shadow: inset 0 0 0 1px
+    var(
+      --metovia-asat-selected,
+      var(--metovia-asat-accent, var(--metovia-asat-accent-default))
+    );
+}
+.metovia-asat :focus-visible {
+  outline: 2px solid
+    var(
+      --metovia-asat-focus,
+      var(--metovia-asat-accent, var(--metovia-asat-accent-default))
+    );
+  outline-offset: 2px;
+}
+.metovia-asat form {
+  display: grid;
+  gap: 0.5rem;
+}
+.metovia-asat textarea {
+  width: 100%;
+  resize: vertical;
+}
+.metovia-asat[data-asat-state='saved'] [role='status'],
+.metovia-asat[data-asat-state='done'] [role='status'] {
+  color: var(--metovia-asat-success, var(--metovia-asat-success-default));
+}
+.metovia-asat [role='alert'] {
+  color: var(--metovia-asat-error, var(--metovia-asat-error-default));
+}
+.metovia-asat .metovia-asat-brand {
+  justify-self: start;
+  color: var(--metovia-asat-accent, var(--metovia-asat-accent-default));
+  font-size: 0.8125em;
+  text-decoration: underline;
+}
