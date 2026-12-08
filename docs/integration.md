@@ -1,7 +1,7 @@
 ﻿# Integrate the renderers
 
-After the first release, install the packages your site uses. React 19 and
-React DOM 19 are peer dependencies.
+Install the packages your site uses from npm. React 19 and React DOM 19 are
+peer dependencies.
 
 ```sh
 npm install @metovia/article-renderer@1.1.0 @metovia/edition-renderer@1.0.0
