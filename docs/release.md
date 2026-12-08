@@ -20,6 +20,12 @@ version and its changelog for every new release.
    permissions. Finish the first OIDC stage/publish within npm's activation
    window.
 
+Run **Stage npm release** on `main` with **Verify OIDC** enabled to check
+the four token exchanges against the built release tarballs in one run.
+This dry run leaves the staged and published versions unchanged. Use any
+valid renderer and version in the dispatch form. npm's activation window
+still applies to the first actual OIDC publish.
+
 ## Subsequent releases
 
 Run **Stage npm release** on `main` with exactly one package and its expected
