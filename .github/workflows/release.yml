@@ -11,6 +11,10 @@ on:
         required: true
         description: Exact package version
         type: string
+      verify_trust:
+        description: Verify OIDC for all four packages without staging a version
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency: stage-npm-release
@@ -18,7 +22,7 @@ jobs:
   verify:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v6
         with:
@@ -61,6 +65,7 @@ jobs:
         with:
           name: tarballs
       - name: Stage reviewed package
+        if: ${{ !inputs.verify_trust }}
         env:
           RENDERER: ${{ inputs.renderer }}
           VERSION: ${{ inputs.version }}
@@ -68,3 +73,22 @@ jobs:
           case "$RENDERER" in article|edition|forms|asat) ;; *) exit 1 ;; esac
           [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]
           npm stage publish "./metovia-$RENDERER-renderer-$VERSION.tgz" --access public
+      - name: Verify npm OIDC for each renderer
+        if: ${{ inputs.verify_trust }}
+        run: |
+          set -euo pipefail
+          log="$(mktemp)"
+          trap 'rm -f "$log"' EXIT
+          for renderer in article edition forms asat; do
+            artifacts=(./metovia-"$renderer"-renderer-*.tgz)
+            [[ "${#artifacts[@]}" == 1 && -f "${artifacts[0]}" ]]
+            # Dry-run performs the exchange. Force skips only the local
+            # duplicate-version check for the already published version.
+            if ! npm stage publish "${artifacts[0]}" --access public --dry-run --force --loglevel=verbose > "$log" 2>&1; then
+              printf 'npm trust verification failed for %s\n' "$renderer" >&2
+              grep '^npm error' "$log" >&2 || true
+              exit 1
+            fi
+            grep -Fq 'Successfully retrieved and set token' "$log"
+            printf 'OIDC exchange verified for @metovia/%s-renderer\n' "$renderer"
+          done
