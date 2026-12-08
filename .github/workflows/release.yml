@@ -79,16 +79,20 @@ jobs:
           set -euo pipefail
           log="$(mktemp)"
           trap 'rm -f "$log"' EXIT
+          status=0
           for renderer in article edition forms asat; do
             artifacts=(./metovia-"$renderer"-renderer-*.tgz)
             [[ "${#artifacts[@]}" == 1 && -f "${artifacts[0]}" ]]
             # Dry-run performs the exchange. Force skips only the local
             # duplicate-version check for the already published version.
             if ! npm stage publish "${artifacts[0]}" --access public --dry-run --force --loglevel=verbose > "$log" 2>&1; then
-              printf 'npm trust verification failed for %s\n' "$renderer" >&2
-              grep '^npm error' "$log" >&2 || true
-              exit 1
+              printf 'npm stage dry run failed for @metovia/%s-renderer\n' "$renderer" >&2
+              status=1
+            elif ! grep -Fq 'Successfully retrieved and set token' "$log"; then
+              printf 'npm did not exchange an OIDC token for @metovia/%s-renderer\n' "$renderer" >&2
+              status=1
+            else
+              printf 'OIDC exchange verified for @metovia/%s-renderer\n' "$renderer"
             fi
-            grep -Fq 'Successfully retrieved and set token' "$log"
-            printf 'OIDC exchange verified for @metovia/%s-renderer\n' "$renderer"
           done
+          exit "$status"
