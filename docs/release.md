@@ -11,11 +11,15 @@ version and its changelog for every new release.
 2. Verify that your npm account owns the `@metovia` scope or can create public
    packages in the organization. A registry 404 does not establish ownership.
 3. Build, pack and test from the reviewed `main` commit. An authorized publisher
-   stages each new tarball with `npm stage publish <tarball> --access public`
-   using an authenticated npm CLI that supports staged publishing, then reviews
-   and approves the packages with 2FA on npm. Verify the exact versions
-   are publicly installable before changing the consumer branches.
-4. Configure a trusted publisher for each package on npm using repository
+   signs in to npm and stages each new tarball with
+   `npm stage publish <tarball> --access public`. Use npm 11.15.0 or later.
+   The Author Renderer tarball for 1.0.0 is
+   `.audit/tarballs/metovia-author-renderer-1.0.0.tgz`.
+4. Review the staged version under **Staged Packages** on npm and approve it
+   with 2FA. A new package may appear as `0.0.0-stage` during review.
+   Verify that the exact approved version is publicly installable before
+   changing the consumer branches.
+5. Configure a trusted publisher for each package on npm using repository
    `metovia-app/metovia-renderer`, workflow `release.yml` and stage-only
    permissions. Finish the first OIDC stage/publish within npm's activation
    window.

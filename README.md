@@ -1,22 +1,31 @@
 ﻿# Metovia Renderer
 
-Official React and browser renderers for the Metovia Content API v1 and the
-public Forms and Article Satisfaction endpoints. The host owns its layout,
-navigation, data fetching and media URLs.
+Official Metovia renderers for articles, editions, author profiles, forms and
+Article Satisfaction. React and SSR hosts and standalone browser scripts
+use the same renderer contracts. The host owns its layout, navigation and
+media URLs. Fetch Content API data on your server and pass the published data
+to the renderer.
 
-| Package                                                                                | First public release | Assets                                                |
-| -------------------------------------------------------------------------------------- | -------------------- | ----------------------------------------------------- |
-| [`@metovia/article-renderer`](https://www.npmjs.com/package/@metovia/article-renderer) | 1.1.0                | `article.js`, `category.js`, `category-navigation.js` |
-| [`@metovia/edition-renderer`](https://www.npmjs.com/package/@metovia/edition-renderer) | 1.0.0                | `edition.js`                                          |
-| [`@metovia/forms-renderer`](https://www.npmjs.com/package/@metovia/forms-renderer)     | 1.0.0                | `forms.js`, `/headless`                               |
-| [`@metovia/asat-renderer`](https://www.npmjs.com/package/@metovia/asat-renderer)       | 1.0.0                | `asat.js`, `/headless`                                |
+| Package                                                                                | Views and features                                                 | Browser and headless exports                          |
+| -------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | ----------------------------------------------------- |
+| [`@metovia/article-renderer`](https://www.npmjs.com/package/@metovia/article-renderer) | Articles, category lists and navigation                            | `article.js`, `category.js`, `category-navigation.js` |
+| [`@metovia/edition-renderer`](https://www.npmjs.com/package/@metovia/edition-renderer) | Edition archive and table of contents                              | `edition.js`                                          |
+| [`@metovia/author-renderer`](https://www.npmjs.com/package/@metovia/author-renderer)   | Compact author box, full profile, directory and published articles | `author.js`, `/headless`                              |
+| [`@metovia/forms-renderer`](https://www.npmjs.com/package/@metovia/forms-renderer)     | Public forms and submissions                                       | `forms.js`, `/headless`                               |
+| [`@metovia/asat-renderer`](https://www.npmjs.com/package/@metovia/asat-renderer)       | Binary and scale ratings                                           | `asat.js`, `/headless`                                |
 
-The Author Renderer is prepared as `@metovia/author-renderer@1.0.0`
-with `author.js` and `/headless`. Its first registry release requires
-package creation and Trusted Publishing setup.
+## Installation
 
-See the [integration guide](docs/integration.md) for React, SSR, browser bundles
-and styling, and [releasing](docs/release.md) for package verification and publication.
+Install the exact npm version you have tested. The package links above show
+the published versions.
+
+```sh
+npm install @metovia/author-renderer@1.0.0
+```
+
+Use the [integration guide](docs/integration.md) for React, SSR, browser
+embeds, themes and host-provided author links. The [release guide](docs/release.md)
+covers publication and verification.
 
 ## Development
 
