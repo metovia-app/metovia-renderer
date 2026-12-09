@@ -10,17 +10,18 @@ to the renderer.
 | -------------------------------------------------------------------------------------- | ------------------------------------------------------------------ | ----------------------------------------------------- |
 | [`@metovia/article-renderer`](https://www.npmjs.com/package/@metovia/article-renderer) | Articles, category lists and navigation                            | `article.js`, `category.js`, `category-navigation.js` |
 | [`@metovia/edition-renderer`](https://www.npmjs.com/package/@metovia/edition-renderer) | Edition archive and table of contents                              | `edition.js`                                          |
-| [`@metovia/author-renderer`](packages/author-renderer)                                 | Compact author box, full profile, directory and published articles | `author.js`, `/headless`                              |
+| [`@metovia/author-renderer`](https://www.npmjs.com/package/@metovia/author-renderer)   | Compact author box, full profile, directory and published articles | `author.js`, `/headless`                              |
 | [`@metovia/forms-renderer`](https://www.npmjs.com/package/@metovia/forms-renderer)     | Public forms and submissions                                       | `forms.js`, `/headless`                               |
 | [`@metovia/asat-renderer`](https://www.npmjs.com/package/@metovia/asat-renderer)       | Binary and scale ratings                                           | `asat.js`, `/headless`                                |
 
 ## Installation
 
 Install the exact npm version you have tested. The package links above show
-the published versions. For the Author Renderer, check the
-[npm registry entry](https://www.npmjs.com/package/@metovia/author-renderer)
-for availability. You can install a locally built release tarball while a
-version awaits publication.
+the published versions.
+
+```sh
+npm install @metovia/author-renderer@1.0.0
+```
 
 Use the [integration guide](docs/integration.md) for React, SSR, browser
 embeds, themes and host-provided author links. The [release guide](docs/release.md)
