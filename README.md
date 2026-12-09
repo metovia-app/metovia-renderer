@@ -11,6 +11,10 @@ navigation, data fetching and media URLs.
 | [`@metovia/forms-renderer`](https://www.npmjs.com/package/@metovia/forms-renderer)     | 1.0.0                | `forms.js`, `/headless`                               |
 | [`@metovia/asat-renderer`](https://www.npmjs.com/package/@metovia/asat-renderer)       | 1.0.0                | `asat.js`, `/headless`                                |
 
+The Author Renderer is prepared as `@metovia/author-renderer@1.0.0`
+with `author.js` and `/headless`. Its first registry release requires
+package creation and Trusted Publishing setup.
+
 See the [integration guide](docs/integration.md) for React, SSR, browser bundles
 and styling, and [releasing](docs/release.md) for package verification and publication.
 

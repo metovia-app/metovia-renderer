@@ -20,10 +20,16 @@ const browserEntries = {
   edition: [['browser', 'edition', 'MetoviaEdition']],
   forms: [['browser', 'forms', 'MetoviaForms']],
   asat: [['browser', 'asat', 'MetoviaASAT']],
+  author: [['browser', 'author', 'MetoviaAuthor']],
 };
 if (!Object.hasOwn(browserEntries, kind)) throw new Error('Choose a renderer');
 const entries = browserEntries[kind];
 const interactive = kind === 'forms' || kind === 'asat';
+const headlessEntry = interactive
+  ? 'client.ts'
+  : kind === 'author'
+    ? 'headless.ts'
+    : undefined;
 const workspace = new URL('../', import.meta.url);
 const root = new URL('packages/' + kind + '-renderer/', workspace);
 const dist = new URL('dist/', root);
@@ -75,10 +81,10 @@ if (kind === 'article') {
     banner: clientBoundary,
   });
 }
-if (interactive) {
+if (headlessEntry) {
   await build({
     ...esm,
-    entryPoints: [source('client.ts')],
+    entryPoints: [source(headlessEntry)],
     outfile: output('headless.js'),
   });
 }
@@ -105,7 +111,7 @@ await writeFile(
 );
 for (const [file, declaration] of [
   ['index.tsx', 'index.d.ts'],
-  ...(interactive ? [['client.ts', 'headless.d.ts']] : []),
+  ...(headlessEntry ? [[headlessEntry, 'headless.d.ts']] : []),
 ]) {
   const [types] = generateDtsBundle(
     [
@@ -211,7 +217,7 @@ await writeFile(
         ...Object.fromEntries(
           entries.map(([, name]) => ['./' + name + '.js', './' + name + '.js']),
         ),
-        ...(interactive && { './headless': jsExport('headless') }),
+        ...(headlessEntry && { './headless': jsExport('headless') }),
       },
       // Zod is referenced by the public declarations.
       dependencies: { zod: shared.dependencies.zod },

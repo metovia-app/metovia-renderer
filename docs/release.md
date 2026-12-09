@@ -2,7 +2,7 @@
 
 Build with the committed lockfile. CI runs lint, type checking, unit and
 browser tests, then installs the packed artifacts into an independent test
-project. The four packages are released independently. Update the package
+project. The packages are released independently. Update the package
 version and its changelog for every new release.
 
 ## First release
@@ -13,7 +13,7 @@ version and its changelog for every new release.
 3. Build, pack and test from the reviewed `main` commit. An authorized publisher
    stages each new tarball with `npm stage publish <tarball> --access public`
    using an authenticated npm CLI that supports staged publishing, then reviews
-   and approves the packages with 2FA on npm. Verify all four exact versions
+   and approves the packages with 2FA on npm. Verify the exact versions
    are publicly installable before changing the consumer branches.
 4. Configure a trusted publisher for each package on npm using repository
    `metovia-app/metovia-renderer`, workflow `release.yml` and stage-only
@@ -21,7 +21,7 @@ version and its changelog for every new release.
    window.
 
 Run **Stage npm release** on `main` with **Verify OIDC** enabled to check
-the four token exchanges against the built release tarballs in one run.
+the token exchanges against the built release tarballs in one run.
 This dry run leaves the staged and published versions unchanged. Use any
 valid renderer and version in the dispatch form. npm's activation window
 still applies to the first actual OIDC publish.

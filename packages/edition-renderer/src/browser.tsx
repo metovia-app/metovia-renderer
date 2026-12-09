@@ -79,6 +79,7 @@ export async function init(config: EditionConfig): Promise<EditionInstance> {
       'mediaUrls',
       'editionLink',
       'articleLink',
+      'authorLink',
       'pageLink',
       'onPageChange',
       'onArticleClick',
@@ -103,6 +104,7 @@ export async function init(config: EditionConfig): Promise<EditionInstance> {
     for (const name of [
       'editionLink',
       'articleLink',
+      'authorLink',
       'pageLink',
       'onPageChange',
       'onArticleClick',

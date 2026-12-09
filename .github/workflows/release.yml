@@ -6,13 +6,13 @@ on:
         required: true
         description: Renderer package
         type: choice
-        options: [article, edition, forms, asat]
+        options: [article, edition, forms, asat, author]
       version:
         required: true
         description: Exact package version
         type: string
       verify_trust:
-        description: Verify OIDC for all four packages without staging a version
+        description: Verify OIDC without staging a version
         type: boolean
         default: false
 permissions:
@@ -70,7 +70,7 @@ jobs:
           RENDERER: ${{ inputs.renderer }}
           VERSION: ${{ inputs.version }}
         run: |
-          case "$RENDERER" in article|edition|forms|asat) ;; *) exit 1 ;; esac
+          case "$RENDERER" in article|edition|forms|asat|author) ;; *) exit 1 ;; esac
           [[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?$ ]]
           npm stage publish "./metovia-$RENDERER-renderer-$VERSION.tgz" --access public
       - name: Verify npm OIDC for each renderer
@@ -80,7 +80,7 @@ jobs:
           log="$(mktemp)"
           trap 'rm -f "$log"' EXIT
           status=0
-          for renderer in article edition forms asat; do
+          for renderer in article edition forms asat author; do
             artifacts=(./metovia-"$renderer"-renderer-*.tgz)
             [[ "${#artifacts[@]}" == 1 && -f "${artifacts[0]}" ]]
             # Dry-run performs the exchange. Force skips only the local

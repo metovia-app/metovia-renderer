@@ -8,6 +8,10 @@ import {
   type EmbedProvider,
 } from '@metovia/renderer-contracts/content';
 import { ArticleContentView, type BlockComponent } from './content';
+import {
+  AuthorByline,
+  type AuthorBylineOptions,
+} from '@metovia/renderer-contracts/byline';
 export { ArticleContentView, type BlockComponent } from './content';
 export type { ContentNode } from '@metovia/renderer-contracts/content';
 export { ExternalEmbed } from './external-embed';
@@ -15,7 +19,7 @@ export type ArticleData = PublicArticle;
 // Host routing is supplied explicitly; API media URLs need a server secret and
 // must never be copied directly into an img src by the renderer.
 export function articleMediaUrls(
-  article: Pick<PublicArticle, 'cover' | 'media'>,
+  article: Pick<PublicArticle, 'cover' | 'media' | 'authorProfile'>,
   resolve: (id: string) => string,
 ): Record<string, string> {
   return Object.fromEntries(
@@ -23,6 +27,9 @@ export function articleMediaUrls(
       ...new Set([
         ...article.media.map((m) => m.id),
         ...(article.cover ? [article.cover.id] : []),
+        ...(article.authorProfile?.image
+          ? [article.authorProfile.image.id]
+          : []),
       ]),
     ].map((id) => [id, resolve(id)]),
   );
@@ -53,6 +60,8 @@ export type ArticleRendererProps = {
   theme?: ArticleTheme | 'unstyled';
   branding?: boolean;
   showGuestLabel?: boolean;
+  authorLink?: AuthorBylineOptions['authorLink'];
+  showAuthorBox?: boolean;
   variant?: 'full' | 'excerpt';
   mediaUrls?: Record<string, string>;
   components?: Record<string, BlockComponent>;
@@ -64,6 +73,8 @@ export function ArticleRenderer({
   theme = {},
   branding = true,
   showGuestLabel = true,
+  authorLink,
+  showAuthorBox = false,
   variant = 'full',
   mediaUrls = {},
   components,
@@ -81,7 +92,14 @@ export function ArticleRenderer({
     >
       <header>
         <h1>{article.title}</h1>
-        <p>{publicArticleByline(article, showGuestLabel)}</p>
+        <p>
+          <AuthorByline
+            article={article}
+            authorLink={authorLink}
+            showGuestLabel={showGuestLabel}
+            mediaUrls={mediaUrls}
+          />
+        </p>
         <time dateTime={article.publishedAt}>
           {new Date(article.publishedAt).toLocaleDateString('de-DE', {
             timeZone: 'Europe/Berlin',
@@ -106,6 +124,18 @@ export function ArticleRenderer({
           embedOptions={{ enabled: enabledProviders, twitchParents }}
         />
       )}
+      {variant === 'full' &&
+        showAuthorBox &&
+        article.authorProfile?.publicationId === article.publicationId && (
+          <aside aria-label="Autorenprofil">
+            <AuthorByline
+              article={article}
+              authorLink={authorLink}
+              showGuestLabel={showGuestLabel}
+              mediaUrls={mediaUrls}
+            />
+          </aside>
+        )}
       {article.media?.some((m) => m.copyright) && (
         <aside aria-label="Bildnachweise">
           <h2>Bildnachweise</h2>
