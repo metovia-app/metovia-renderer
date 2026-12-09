@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { validContent, type ContentNode } from './articles';
+import { publicAuthorReferenceSchema } from './authors';
 
 export const publicIdSchema = z.uuid();
 
@@ -24,6 +25,7 @@ export const publicArticleCardSchema = z.object({
     .object({ id: z.uuid(), name: z.string(), slug: z.string() })
     .nullable(),
   author: z.string(),
+  authorProfile: publicAuthorReferenceSchema.optional(),
   isGuest: z
     .literal(true)
     .optional()

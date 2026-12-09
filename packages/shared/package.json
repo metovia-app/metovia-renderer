@@ -4,6 +4,8 @@
   "type": "module",
   "exports": {
     "./content": "./src/content.ts",
+    "./authors": "./src/authors.ts",
+    "./byline": "./src/byline.tsx",
     "./forms": "./src/forms.ts",
     "./asat": "./src/asat.ts",
     "./browser-mount": "./src/browser-mount.tsx"

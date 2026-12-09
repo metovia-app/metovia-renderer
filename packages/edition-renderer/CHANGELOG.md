@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.1.0
+
+- Support public author references, host-provided profile links and photos in edition contents.
+
 ## 1.0.0 — 2026-11-25 (private release candidate)
 
 - Pure Edition list/detail renderer for Content API v1 JSON; optional React/SSR.

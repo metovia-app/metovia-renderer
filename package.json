@@ -12,7 +12,7 @@
     "test": "vitest run",
     "build": "pnpm -r --if-present build",
     "test:consumer": "node scripts/test-consumer.mjs",
-    "test:browser": "node scripts/test-article-widgets.mjs && node scripts/test-edition-widgets.mjs && node scripts/test-forms-widgets.mjs && node scripts/test-asat-widgets.mjs",
+    "test:browser": "node scripts/test-article-widgets.mjs && node scripts/test-edition-widgets.mjs && node scripts/test-forms-widgets.mjs && node scripts/test-asat-widgets.mjs && node scripts/test-author-widgets.mjs",
     "pack:release": "node scripts/pack.mjs"
   },
   "devDependencies": {
@@ -36,6 +36,7 @@
     "vitest": "5.0.3",
     "@metovia/renderer-contracts": "workspace:*",
     "@metovia/article-renderer": "workspace:*",
+    "@metovia/author-renderer": "workspace:*",
     "@metovia/edition-renderer": "workspace:*",
     "@metovia/forms-renderer": "workspace:*",
     "@metovia/asat-renderer": "workspace:*"

@@ -6,7 +6,6 @@
 import {
   editionOptionsSchema,
   editionWebsiteLink,
-  publicArticleByline,
   publicEditionPageSchema,
   publicEditionSchema,
   publicIdSchema,
@@ -17,6 +16,10 @@ import {
   type PublicEdition,
 } from '@metovia/renderer-contracts/content';
 import { z } from 'zod';
+import {
+  AuthorByline,
+  type AuthorBylineOptions,
+} from '@metovia/renderer-contracts/byline';
 export type {
   EditionOptions,
   EditionTheme,
@@ -39,6 +42,7 @@ export type EditionRendererProps = EditionData &
     mediaUrls?: Record<string, string>;
     editionLink?: (edition: PublicEditionCard) => string | null;
     articleLink?: (article: PublicEditionArticle) => string | null;
+    authorLink?: AuthorBylineOptions['authorLink'];
     pageLink?: (page: EditionNavigation) => string | null;
     onPageChange?: (page: EditionNavigation) => void;
     onArticleClick?: (event: EditionLinkEvent<PublicEditionArticle>) => void;
@@ -71,7 +75,13 @@ export function editionMediaUrls(
   const covers =
     data.view === 'list'
       ? data.data.data.map((e) => e.cover)
-      : [data.data.cover, ...data.data.articles.data.map((a) => a.cover)];
+      : [
+          data.data.cover,
+          ...data.data.articles.data.flatMap((a) => [
+            a.cover,
+            a.authorProfile?.image ?? null,
+          ]),
+        ];
   return Object.fromEntries(
     [...new Set(covers.flatMap((c) => (c ? [c.id] : [])))].map((id) => [
       id,
@@ -254,8 +264,15 @@ export function EditionRenderer(props: EditionRendererProps) {
                             : undefined,
                         )}
                       </h3>
-                      {a.author && (
-                        <p>{publicArticleByline(a, options.showGuestLabel)}</p>
+                      {(a.author || a.authorProfile) && (
+                        <p>
+                          <AuthorByline
+                            article={a}
+                            authorLink={props.authorLink}
+                            mediaUrls={props.mediaUrls}
+                            showGuestLabel={options.showGuestLabel}
+                          />
+                        </p>
                       )}
                       {a.excerpt && <p>{a.excerpt}</p>}
                     </div>

@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { npm } from './npm.mjs';
 
 const root = new URL('../', import.meta.url);
-const rendererNames = ['article', 'edition', 'forms', 'asat'];
+const rendererNames = ['article', 'edition', 'forms', 'asat', 'author'];
 const project = await mkdtemp(join(tmpdir(), 'metovia-renderer-consumer-'));
 try {
   const dependencies = {};
@@ -109,7 +109,7 @@ try {
     assert.match(notices, /^zod /m);
   }
   console.log(
-    'Four packed renderers installed outside the workspace: SSR, declarations and asset hashes passed.',
+    'Five packed renderers installed outside the workspace: SSR, declarations and asset hashes passed.',
   );
 } finally {
   await rm(project, { recursive: true, force: true });

@@ -1,0 +1,33 @@
+.metovia-author {
+  font: 1rem/1.6 var(--metovia-font, system-ui, sans-serif);
+  color: var(--metovia-color, CanvasText);
+  background: var(--metovia-bg, Canvas);
+  padding: clamp(0.75rem, 3vw, 1.5rem);
+  overflow-wrap: anywhere;
+}
+.metovia-author img {
+  max-inline-size: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.metovia-author a {
+  color: var(--metovia-accent, LinkText);
+}
+.metovia-author a:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}
+.metovia-author > ul {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 1.5rem;
+  list-style: none;
+  padding: 0;
+}
+.metovia-author .metovia-author-biography {
+  white-space: pre-wrap;
+}
+.metovia-author footer {
+  margin-block-start: 1rem;
+  font-size: 0.875rem;
+}

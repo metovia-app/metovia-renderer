@@ -75,3 +75,35 @@ headers so withdrawn content disappears. For remote Forms and ASAT use their
 public endpoints, authorized origins and public IDs. External media embeds
 require consent and validated URLs. Keep the host's CSP and provider policy
 when overriding their rendering.
+
+# Author Renderer
+
+The Author Renderer release artifact exposes `AuthorRenderer`, `AuthorState`,
+`authorMediaUrls`, `validateAuthorData`, `/headless` and `author.js`.
+Use an explicitly published version or install the verified release tarball.
+The host fetches the profile and related articles on its backend.
+
+```tsx
+import { AuthorRenderer } from '@metovia/author-renderer';
+import '@metovia/author-renderer/styles.css';
+
+// profile is the data returned by the host's server-side integration.
+<AuthorRenderer
+  view="profile"
+  publicationId={profile.publicationId}
+  data={profile}
+  mediaUrls={mediaUrls}
+  theme={{ mode: 'auto', accent: '#24567a' }}
+/>;
+```
+
+Use the `compact` view for a short profile, `directory` for a page of
+authors, and `articles` for a page of released article cards. Use
+`theme="unstyled"` for host CSS. Directory and article pages accept
+`pageLink(cursor)` for the host's paging links. Pass `authorLink(profile)`
+or `articleLink(article)` for navigation and map public image IDs to
+authorized host URLs using `mediaUrls`. Browser embeds expose the same
+options via `await MetoviaAuthor.init({ target, view, data, publicationId })`
+and return a `destroy()` method for teardown. For Article and Edition
+release artifacts, `authorLink` links the byline and Article also accepts
+`showAuthorBox`. Existing plain bylines and guest labels remain supported.
