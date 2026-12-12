@@ -1,5 +1,11 @@
 /* Rendering is allowlisted React output, never arbitrary stored HTML. */
-import { Fragment, type ReactNode, type CSSProperties } from 'react';
+import {
+  Fragment,
+  cloneElement,
+  isValidElement,
+  type ReactNode,
+  type CSSProperties,
+} from 'react';
 import {
   createPlaceholderResolver,
   placeholderTextRuns,
@@ -22,6 +28,7 @@ export function ArticleContentView({
   components = {},
   embedOptions,
   headingOffset = 0,
+  analyticsBlocks = false,
 }: {
   content: ContentNode;
   snapshot?: PlaceholderSnapshot;
@@ -30,6 +37,7 @@ export function ArticleContentView({
   embedOptions?: Omit<React.ComponentProps<typeof ExternalEmbed>, 'value'>;
   /** Use 1 when the host supplies the page title as h1. */
   headingOffset?: 0 | 1;
+  analyticsBlocks?: boolean;
 }) {
   function MediaImage({
     mediaId,
@@ -256,7 +264,29 @@ export function ArticleContentView({
         return <p key={key}>Inhaltsblock nicht unterstützt.</p>;
     }
   }
-  return <div className="article-prose">{render(content, 0)}</div>;
+  const rendered =
+    analyticsBlocks && content.type === 'doc'
+      ? content.content?.map((node, index) => {
+          const block = render(node, index);
+          const id = 'b' + index;
+          if (
+            isValidElement<{ 'data-metovia-block'?: string }>(block) &&
+            typeof block.type === 'string'
+          )
+            return cloneElement(block, {
+              'data-metovia-block': id,
+              ...(node.type === 'embed'
+                ? { 'data-metovia-embed-action': '' }
+                : {}),
+            });
+          return (
+            <div key={id} data-metovia-block={id}>
+              {block}
+            </div>
+          );
+        })
+      : render(content, 0);
+  return <div className="article-prose">{rendered}</div>;
 }
 
 function safeArticleLink(value: string) {

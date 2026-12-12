@@ -50,3 +50,23 @@ Use the [public API documentation](https://developer.metovia.de/) when changing
 consumer contracts. The server-side Content SDK has a separate release cycle.
 
 Licensed under [MIT](LICENSE).
+
+# Analytics for Article and Edition
+
+The full Article Renderer and the Edition detail renderer accept an optional
+`analytics` controller from `@metovia/analytics`. It must target the same public
+resource ID and publication. Mounting the same controller works in React and
+with the standalone `init({ …, analytics: controller })` options.
+
+```tsx
+const controller = createAnalytics({ grant });
+controller.consent(consentManager.hasAnalyticsConsent());
+const unsubscribe = consentManager.onAnalyticsChange(controller.consent);
+
+<ArticleRenderer article={article} analytics={controller} />;
+// In the host cleanup, call unsubscribe() and controller.destroy().
+```
+
+In Next.js, pass the serializable tracking grant from the server to a Client
+Component and initialize the controller there. Editor previews and examples
+render without an analytics controller. The Content API key stays on the server.

@@ -87,6 +87,7 @@ export async function init(config: EditionConfig): Promise<EditionInstance> {
       'onReady',
       'onError',
       'onEvent',
+      'analytics',
     ]);
     if (Object.keys(config).some((key) => !allowed.has(key)))
       throw new Error('invalid_configuration');

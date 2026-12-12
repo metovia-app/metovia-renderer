@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add optional Analytics tracking for edition covers, contents, article links and navigation.
+
 ## 1.1.0
 
 - Support public author references, host-provided profile links and photos in edition contents.

@@ -9,6 +9,12 @@ import {
 } from '@metovia/renderer-contracts/content';
 import { ArticleContentView, type BlockComponent } from './content';
 import {
+  AnalyticsMount,
+  matchesAnalytics,
+  type RendererAnalytics,
+} from '@metovia/renderer-contracts/analytics';
+export type { RendererAnalytics };
+import {
   AuthorByline,
   type AuthorBylineOptions,
 } from '@metovia/renderer-contracts/byline';
@@ -67,6 +73,7 @@ export type ArticleRendererProps = {
   components?: Record<string, BlockComponent>;
   enabledProviders?: readonly EmbedProvider[];
   twitchParents?: readonly string[];
+  analytics?: RendererAnalytics;
 };
 export function ArticleRenderer({
   article,
@@ -80,7 +87,11 @@ export function ArticleRenderer({
   components,
   enabledProviders,
   twitchParents,
+  analytics,
 }: ArticleRendererProps) {
+  const tracked =
+    variant === 'full' &&
+    matchesAnalytics(analytics, 'article', article.id, article.publicationId);
   const style = themeStyle(theme);
   const mediaUrl = (id: string) => {
     return safeWebsiteLink(mediaUrls[id]);
@@ -122,6 +133,7 @@ export function ArticleRenderer({
           components={components}
           mediaUrl={mediaUrl}
           embedOptions={{ enabled: enabledProviders, twitchParents }}
+          analyticsBlocks={tracked}
         />
       )}
       {variant === 'full' &&
@@ -148,6 +160,7 @@ export function ArticleRenderer({
           </ul>
         </aside>
       )}
+      {tracked && analytics && <AnalyticsMount controller={analytics} />}
       {branding && (
         <footer>
           <a href="https://metovia.de" rel="noopener noreferrer">

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Add optional, resource-bound Analytics tracking with semantic article blocks.
+
 ## 1.2.0
 
 - Support public author references, host-provided profile links and photos, and an optional author box.

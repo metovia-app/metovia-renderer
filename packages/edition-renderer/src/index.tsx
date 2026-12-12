@@ -17,6 +17,12 @@ import {
 } from '@metovia/renderer-contracts/content';
 import { z } from 'zod';
 import {
+  AnalyticsMount,
+  matchesAnalytics,
+  type RendererAnalytics,
+} from '@metovia/renderer-contracts/analytics';
+export type { RendererAnalytics };
+import {
   AuthorByline,
   type AuthorBylineOptions,
 } from '@metovia/renderer-contracts/byline';
@@ -47,6 +53,7 @@ export type EditionRendererProps = EditionData &
     onPageChange?: (page: EditionNavigation) => void;
     onArticleClick?: (event: EditionLinkEvent<PublicEditionArticle>) => void;
     onEditionClick?: (event: EditionLinkEvent<PublicEditionCard>) => void;
+    analytics?: RendererAnalytics;
   };
 export function validateEditionData(input: {
   view: string;
@@ -125,6 +132,14 @@ export function EditionState({
 }
 export function EditionRenderer(props: EditionRendererProps) {
   const content = validateEditionData(props);
+  const tracked =
+    content.view === 'detail' &&
+    matchesAnalytics(
+      props.analytics,
+      'edition',
+      content.data.id,
+      props.publicationId,
+    );
   const options = editionOptionsSchema.parse({
     theme: props.theme,
     branding: props.branding,
@@ -142,7 +157,7 @@ export function EditionRenderer(props: EditionRendererProps) {
   const image = (cover: PublicEditionCard['cover'], detail = false) => {
     const url = cover && editionWebsiteLink(props.mediaUrls?.[cover.id]);
     return cover && url ? (
-      <figure>
+      <figure data-metovia-block={detail && tracked ? 'cover' : undefined}>
         <img
           src={url}
           alt={cover.alt}
@@ -167,9 +182,14 @@ export function EditionRenderer(props: EditionRendererProps) {
     href: string | null,
     title: ReactNode,
     click?: (event: ReactMouseEvent<HTMLAnchorElement>) => void,
+    analyticsArticle?: string,
   ) =>
     href ? (
-      <a href={href} onClick={click}>
+      <a
+        href={href}
+        onClick={click}
+        data-metovia-open-article={analyticsArticle}
+      >
         {title}
       </a>
     ) : (
@@ -241,11 +261,17 @@ export function EditionRenderer(props: EditionRendererProps) {
             </div>
           </header>
           <nav aria-label="Inhaltsverzeichnis">
-            <h2>In dieser Ausgabe</h2>
+            <h2 data-metovia-block={tracked ? 'contents' : undefined}>
+              In dieser Ausgabe
+            </h2>
             {content.data.articles.data.length ? (
               <ol className="metovia-edition-toc">
                 {content.data.articles.data.map((a) => (
-                  <li key={a.id} value={a.position + 1}>
+                  <li
+                    key={a.id}
+                    value={a.position + 1}
+                    data-metovia-block={tracked ? 'item:' + a.id : undefined}
+                  >
                     {a.cover &&
                       editionWebsiteLink(props.mediaUrls?.[a.cover.id]) &&
                       image(a.cover)}
@@ -262,6 +288,7 @@ export function EditionRenderer(props: EditionRendererProps) {
                             ? (event) =>
                                 props.onArticleClick?.({ resource: a, event })
                             : undefined,
+                          tracked ? a.id : undefined,
                         )}
                       </h3>
                       {(a.author || a.authorProfile) && (
@@ -288,12 +315,16 @@ export function EditionRenderer(props: EditionRendererProps) {
       {navigation && (
         <nav aria-label="Weitere Inhalte">
           {pageHref ? (
-            <a href={pageHref}>
+            <a
+              href={pageHref}
+              data-metovia-navigate={tracked ? 'contents' : undefined}
+            >
               Weitere {content.view === 'list' ? 'Ausgaben' : 'Artikel'}
             </a>
           ) : props.onPageChange ? (
             <button
               type="button"
+              data-metovia-navigate={tracked ? 'contents' : undefined}
               onClick={() => props.onPageChange?.(navigation)}
             >
               Weitere {content.view === 'list' ? 'Ausgaben' : 'Artikel'}
@@ -302,6 +333,9 @@ export function EditionRenderer(props: EditionRendererProps) {
             <p>Weitere Inhalte sind über die nächste API-Seite verfügbar.</p>
           )}
         </nav>
+      )}
+      {tracked && props.analytics && (
+        <AnalyticsMount controller={props.analytics} />
       )}
       {(options.branding ?? !unstyled) && (
         <footer>
