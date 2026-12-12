@@ -70,3 +70,28 @@ it('binds only the matching edition and cleans up once in React Strict Mode', as
   tree.unmount();
   expect(remove).toHaveBeenCalledTimes(1);
 });
+
+it('marks a consented host activation surface for a native embed', () => {
+  const content = {
+    type: 'doc',
+    content: [
+      {
+        type: 'embed',
+        attrs: {
+          version: 1,
+          provider: 'youtube',
+          contentType: 'video',
+          contentId: 'abcdefghijk',
+          canonicalUrl: 'https://www.youtube.com/watch?v=abcdefghijk',
+          title: 'Video',
+        },
+      },
+    ],
+  };
+  const html = renderToStaticMarkup(
+    <ArticleContentView content={content} analyticsBlocks />,
+  );
+  expect(html).toContain('data-metovia-block="b0"');
+  expect(html).toContain('data-metovia-embed-action=""');
+  expect(html).not.toContain('<iframe');
+});

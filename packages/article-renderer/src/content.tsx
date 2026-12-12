@@ -280,7 +280,11 @@ export function ArticleContentView({
                 : {}),
             });
           return (
-            <div key={id} data-metovia-block={id}>
+            <div
+              key={id}
+              data-metovia-block={id}
+              data-metovia-embed-action={node.type === 'embed' ? '' : undefined}
+            >
               {block}
             </div>
           );
